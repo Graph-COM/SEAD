@@ -27,7 +27,7 @@ training = [
 wandb = ["wandb>=0.16"]
 
 [project.urls]
-Homepage = "https://everywheresafety.github.io/sead/"
+Homepage = "https://xinjie-shen.com/publication/preprint/sead/"
 Paper = "https://openreview.net/forum?id=zk9NAM53B3"
 Repository = "https://github.com/Graph-COM/SEAD"
 

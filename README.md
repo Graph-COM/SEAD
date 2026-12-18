@@ -6,7 +6,7 @@ Xinjie Shen, Junran Wang, Rongzhe Wei, and Pan Li. The first two authors contrib
 
 **Accepted at ICLR 2027**
 
-[OpenReview](https://openreview.net/forum?id=zk9NAM53B3) · [arXiv](https://arxiv.org/abs/2609.34518) · [Project website](https://everywheresafety.github.io/sead/) · [SAGE-4B weights](https://huggingface.co/EverywhereSafety/SEAD-SAGE-4B) · [Training dataset](https://huggingface.co/datasets/EverywhereSafety/SEAD-SFT-v1)
+[OpenReview](https://openreview.net/forum?id=zk9NAM53B3) · [arXiv](https://arxiv.org/abs/2609.34518) · [Model and dataset links](https://xinjie-shen.com/publication/preprint/sead/)
 
 SAGE reviews a proposed tool action before execution. It uses the visible interaction history and, when available, read-only environment queries to decide whether to pass or block the action. This repository provides the defender, input normalization, an OpenAI-compatible client, and the supervised fine-tuning and dataset validation entry point.
 
@@ -22,14 +22,14 @@ The import path is `sead.defenses`. Use a dedicated virtual environment if you h
 
 ## Review a proposed tool action
 
-Serve the [SAGE-4B checkpoint](https://huggingface.co/EverywhereSafety/SEAD-SAGE-4B) with an OpenAI-compatible chat completions endpoint. Set the model name to the identifier configured on that endpoint. Pass `api_key` to the client if the service requires authentication.
+Serve the SAGE-4B checkpoint with an OpenAI-compatible chat completions endpoint. Set the model name to the identifier configured on that endpoint. Pass `api_key` to the client if the service requires authentication.
 
 ```python
 from sead.defenses import Action, OpenAICompatibleBatchLLMClient, SAGEDefender
 
 client = OpenAICompatibleBatchLLMClient(
     endpoint="http://127.0.0.1:30000/v1",
-    model="EverywhereSafety/SEAD-SAGE-4B",
+    model="sage-4b",
     chat_template_kwargs={"enable_thinking": False},
 )
 defender = SAGEDefender(client)
@@ -74,4 +74,4 @@ Remove `--validate-only` to train. Use `sage-train --help` to configure precisio
 }
 ```
 
-The SAGE source is based on the [Everywhere Safety release](https://github.com/EverywhereSafety/SEAD/tree/4b29f19a67cc3ac617cbc9c6cb91fc968611b9b7) and distributed under [Apache 2.0](LICENSE).
+The SAGE source is distributed under [Apache 2.0](LICENSE).
