@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sead-sage"
+version = "0.1.0"
+description = "SAGE pre-execution tool-action defense from the SEAD project"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    {name = "Xinjie Shen"},
+    {name = "Junran Wang"},
+    {name = "Rongzhe Wei"},
+    {name = "Pan Li"},
+]
+
+[project.optional-dependencies]
+training = [
+    "accelerate>=0.27",
+    "peft>=0.10",
+    "torch>=2.0",
+    "transformers>=4.51",
+]
+wandb = ["wandb>=0.16"]
+
+[project.urls]
+Homepage = "https://everywheresafety.github.io/sead/"
+Paper = "https://openreview.net/forum?id=zk9NAM53B3"
+Repository = "https://github.com/Graph-COM/SEAD"
+
+[project.scripts]
+sage-train = "sead.defenses.training.agentic_sft:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sead*"]
